@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>پنل قیمت لوازم خانگی</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="bar"><strong>پنل قیمت لوازم خانگی</strong><nav role="tablist" aria-label="بخش‌ها">
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#8fd8cd">
+<title>پنل قیمت لوازم خانگی</title><link rel="stylesheet" href="style.css?v=5"></head><body data-tab="prices">
+<div id="art" hidden></div>
+<div class="wall"><header class="bar"><strong>پنل قیمت لوازم خانگی</strong><nav role="tablist" aria-label="بخش‌ها">
 <button role="tab" data-t="prices" aria-selected="true">قیمت‌ها</button><button role="tab" data-t="guard" aria-selected="false">جلوگیری از ضرر</button><button role="tab" data-t="market" aria-selected="false">تحلیل بازار</button></nav>
 <span class="stamp" id="stamp"></span></header>
+ <div data-p="prices"><div class="hero"><div><h1 id="head"></h1><p id="sub"></p></div>
+  <div class="dialbox"><div class="dial" id="dial"><input type="range" id="m" min="0" max="30" value="8" aria-label="حداقل سود، درصد"><div class="ticks" id="ticks"></div><div class="knob" id="knob"><i></i></div></div><div><b>حداقل سود</b><output id="mO"></output><small>پیچ را بچرخانید</small></div></div></div>
+  <div class="shelf"><div id="shelf"></div></div></div>
+ <div data-p="guard" hidden><div class="hero one"><div><h1>یک قیمت اشتباه به ربات بدهید</h1><p>فرض کنید امشب سایت مرجع یک عدد خراب نشان بدهد. ببینید چه قیمتی روی فروشگاه شما می‌رفت.</p></div></div>
+  <div class="tform"><label><span>محصول</span><select id="gp"></select></label><label><span id="gl"></span><input id="gv" inputmode="numeric" autocomplete="off"></label><div class="chips" id="gpre"></div></div>
+  <div class="verd" id="verd" aria-live="polite"></div></div>
+ <div data-p="market" hidden><div class="hero one"><div><h1 id="mh"></h1><p id="mp"></p></div></div>
+  <figure><figcaption>قیمت حجره تقسیم بر قیمت دکه. هر شکل یک کالای واقعی است</figcaption><div id="chart"></div><div class="tip" id="tip" hidden></div></figure></div>
+</div>
 <main>
-<section id="prices">
- <div class="intro"><h1 id="head"></h1><p id="sub"></p></div>
+<section id="prices" data-p="prices">
  <form class="rules" onsubmit="return false" aria-label="قانون قیمت‌گذاری">
-  <label class="rng"><span>حداقل سود <output id="mO"></output></span><input type="range" id="m" min="0" max="30" value="8"></label>
   <label class="rng"><span>ارزان‌تر از کمترین قیمت بازار <output id="uO"></output></span><input type="range" id="u" min="0" max="5" step="0.5" value="1"></label>
   <label class="chk"><input type="checkbox" id="disc" checked><span>تخفیف موقت رقیب را نادیده بگیر</span></label>
-  <button type="button" class="btn pri" id="bulk"></button>
- </form>
+  <button type="button" class="btn pri" id="bulk"></button></form>
  <div class="tools"><div class="chips" id="chips" role="group" aria-label="فیلتر وضعیت"></div><input type="search" id="q" placeholder="جست‌وجوی مدل یا برند" aria-label="جست‌وجوی مدل یا برند"></div>
- <div class="work"><div class="list"><div class="row hd" aria-hidden="true"><span>محصول</span><span>حجره</span><span>دکه</span><span>پیشنهاد</span><span>وضعیت</span></div><div id="rows"></div></div>
- <aside id="det" aria-label="جزئیات قیمت"><button class="x" id="close" aria-label="بستن">×</button><div id="dTop"></div>
-  <label class="cost" id="costL"><span>قیمت خرید شما (فرضی، قابل تغییر)</span><input id="cost" inputmode="numeric" autocomplete="off"></label><div id="dBot"></div></aside></div>
+ <div id="rows"></div>
 </section>
-<section id="guard" hidden>
- <div class="intro"><h1>یک قیمت اشتباه به ربات بدهید</h1><p>فرض کنید امشب سایت مرجع یک عدد خراب نشان بدهد. ببینید ربات ساده چه قیمتی روی فروشگاه شما می‌گذاشت و این ربات چه می‌کند.</p></div>
- <div class="test"><div class="tform"><label><span>محصول</span><select id="gp"></select></label>
-  <label><span id="gl"></span><input id="gv" inputmode="numeric" autocomplete="off"></label><div class="chips" id="gpre"></div></div>
-  <div class="verd" id="verd" aria-live="polite"></div></div>
- <h2>تله‌هایی که در همین داده‌های واقعی پیدا شد</h2><div class="traps" id="traps"></div>
-</section>
-<section id="market" hidden><div class="intro"><h1 id="mh"></h1><p id="mp"></p></div>
- <figure><figcaption>قیمت حجره تقسیم بر قیمت دکه، برای هر رنگی که هر دو سایت موجود دارند</figcaption><div id="chart"></div><div class="tip" id="tip" hidden></div></figure>
- <details><summary>جدول همین اعداد</summary><div class="scr"><table id="mt"></table></div></details>
- <h2>این یعنی چه؟</h2><p class="txt" id="mw"></p>
- <h2>کالاهایی که فقط یکی از دو سایت موجود دارد</h2><p class="txt">این‌ها فرصت فروش هستند. رقیب کمتر است و لازم نیست قیمت را پایین بیاورید.</p><div id="solo" class="solo"></div>
+<section id="guard" data-p="guard" hidden><h2>تله‌هایی که در همین داده‌های واقعی پیدا شد</h2><div class="traps" id="traps"></div></section>
+<section id="market" data-p="market" hidden>
+ <div class="mean"><h2>این یعنی چه؟</h2><p id="mw"></p></div>
+ <h2>فقط یکی از دو سایت موجود دارد</h2><p class="txt">رقیب کمتر است، پس لازم نیست قیمت را پایین بیاورید.</p><div id="solo" class="solo"></div>
+ <details><summary>جدول نسبت قیمت‌ها</summary><div class="scr"><table id="mt"></table></div></details>
 </section></main>
+<aside id="det" role="dialog" aria-label="جزئیات قیمت"><button class="x" id="close" aria-label="بستن">×</button><div id="dTop"></div>
+  <label class="cost"><span>قیمت خرید شما (فرضی، قابل تغییر)</span><input id="cost" inputmode="numeric" autocomplete="off"></label><div id="dBot"></div></aside>
 <div class="toast" id="toast" role="status"></div><div class="back" id="back"></div>
-<footer>قیمت‌ها و موجودی، یک برداشت واقعی از صفحه‌های عمومی حجره و دکه در زمان بالای صفحه است و زنده به‌روز نمی‌شود. قیمت خرید فرضی است. این نمونه به هیچ فروشگاهی وصل نیست و تأیید قیمت چیزی را در جایی تغییر نمی‌دهد. طراحی و توسعه: راشین فراهانی</footer>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<footer>قیمت‌ها و موجودی، یک برداشت واقعی از صفحه‌های عمومی حجره و دکه در زمان بالای صفحه است و زنده به‌روز نمی‌شود. قیمت خرید فرضی است و شکل کالاها نمادین. این نمونه به هیچ فروشگاهی وصل نیست و تأیید قیمت چیزی را در جایی تغییر نمی‌دهد. طراحی و توسعه: راشین فراهانی</footer>
+<script src="data.js?v=5"></script><script src="art.js?v=5"></script><script src="app.js?v=5"></script></body></html>
